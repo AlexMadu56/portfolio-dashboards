@@ -1,0 +1,415 @@
+{
+  "metadata": {
+    "dataset": "Telco Customer Churn, Kaggle dataset distributed by BlastChar",
+    "datasetRows": 7043,
+    "trainingRows": 5634,
+    "testRows": 1409,
+    "transformedFeatureCount": 46,
+    "randomState": 4983,
+    "model": "XGBClassifier, notebook best parameters; trained on stratified 80/20 split",
+    "parameters": {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_child_weight": 1,
+      "subsample": 0.7,
+      "colsample_bytree": 0.6,
+      "gamma": 0.1,
+      "reg_alpha": 0.01,
+      "reg_lambda": 1
+    },
+    "preprocessing": "Median imputation and StandardScaler for 3 numeric fields; most-frequent imputation and one-hot encoding for 16 categorical fields.",
+    "shapOutput": "TreeExplainer raw model output; mean absolute SHAP is a global magnitude ranking, not a probability or causal effect.",
+    "versions": {
+      "python": "3.13.5",
+      "scikitLearn": "1.6.1",
+      "xgboost": "3.1.2",
+      "shap": "0.52.0",
+      "matplotlib": "3.10.0"
+    },
+    "reproducedTestMetrics": {
+      "rocAuc": 0.8475703324808183,
+      "prAuc": 0.6462493448422377,
+      "threshold031": {
+        "precision": 0.5581854043392505,
+        "recall": 0.7566844919786097,
+        "f1": 0.6424517593643587
+      },
+      "threshold050": {
+        "precision": 0.6588628762541806,
+        "recall": 0.5267379679144385,
+        "f1": 0.5854383358098069
+      }
+    }
+  },
+  "features": [
+    {
+      "name": "num__tenure",
+      "label": {
+        "es": "Antig\u00fcedad (meses)",
+        "en": "Tenure (months)"
+      },
+      "meanAbsShap": 0.5310304760932922
+    },
+    {
+      "name": "cat__Contract_Month-to-month",
+      "label": {
+        "es": "Contrato: Mes a mes",
+        "en": "Contract: Month-to-month"
+      },
+      "meanAbsShap": 0.5070340633392334
+    },
+    {
+      "name": "cat__InternetService_Fiber optic",
+      "label": {
+        "es": "Servicio de Internet: Fibra \u00f3ptica",
+        "en": "Internet service: Fiber optic"
+      },
+      "meanAbsShap": 0.2775491178035736
+    },
+    {
+      "name": "num__MonthlyCharges",
+      "label": {
+        "es": "Cargos mensuales",
+        "en": "Monthly charges"
+      },
+      "meanAbsShap": 0.2577444016933441
+    },
+    {
+      "name": "cat__OnlineSecurity_No",
+      "label": {
+        "es": "Seguridad online: No",
+        "en": "Online security: No"
+      },
+      "meanAbsShap": 0.19474704563617706
+    },
+    {
+      "name": "cat__Contract_Two year",
+      "label": {
+        "es": "Contrato: Dos a\u00f1os",
+        "en": "Contract: Two year"
+      },
+      "meanAbsShap": 0.194315567612648
+    },
+    {
+      "name": "cat__TechSupport_No",
+      "label": {
+        "es": "Soporte t\u00e9cnico: No",
+        "en": "Tech support: No"
+      },
+      "meanAbsShap": 0.15874001383781433
+    },
+    {
+      "name": "cat__PaymentMethod_Electronic check",
+      "label": {
+        "es": "M\u00e9todo de pago: Cheque electr\u00f3nico",
+        "en": "Payment method: Electronic check"
+      },
+      "meanAbsShap": 0.1492912322282791
+    },
+    {
+      "name": "num__TotalCharges",
+      "label": {
+        "es": "Cargos totales",
+        "en": "Total charges"
+      },
+      "meanAbsShap": 0.14501649141311646
+    },
+    {
+      "name": "cat__MultipleLines_No",
+      "label": {
+        "es": "L\u00edneas m\u00faltiples: No",
+        "en": "Multiple lines: No"
+      },
+      "meanAbsShap": 0.10199130326509476
+    },
+    {
+      "name": "cat__PaperlessBilling_No",
+      "label": {
+        "es": "Facturaci\u00f3n sin papel: No",
+        "en": "Paperless billing: No"
+      },
+      "meanAbsShap": 0.0877368375658989
+    },
+    {
+      "name": "cat__StreamingMovies_Yes",
+      "label": {
+        "es": "Pel\u00edculas en streaming: S\u00ed",
+        "en": "Movie streaming: Yes"
+      },
+      "meanAbsShap": 0.08151830732822418
+    },
+    {
+      "name": "cat__OnlineBackup_No",
+      "label": {
+        "es": "Copia de seguridad online: No",
+        "en": "Online backup: No"
+      },
+      "meanAbsShap": 0.0592125728726387
+    },
+    {
+      "name": "cat__SeniorCitizen_0",
+      "label": {
+        "es": "Cliente s\u00e9nior: No",
+        "en": "Senior citizen: No"
+      },
+      "meanAbsShap": 0.049511123448610306
+    },
+    {
+      "name": "cat__PaperlessBilling_Yes",
+      "label": {
+        "es": "Facturaci\u00f3n sin papel: S\u00ed",
+        "en": "Paperless billing: Yes"
+      },
+      "meanAbsShap": 0.0464688241481781
+    },
+    {
+      "name": "cat__StreamingTV_Yes",
+      "label": {
+        "es": "Streaming TV: S\u00ed",
+        "en": "TV streaming: Yes"
+      },
+      "meanAbsShap": 0.03930051252245903
+    },
+    {
+      "name": "cat__Contract_One year",
+      "label": {
+        "es": "Contrato: Un a\u00f1o",
+        "en": "Contract: One year"
+      },
+      "meanAbsShap": 0.027142291888594627
+    },
+    {
+      "name": "cat__Dependents_No",
+      "label": {
+        "es": "Personas dependientes: No",
+        "en": "Dependents: No"
+      },
+      "meanAbsShap": 0.02146357297897339
+    },
+    {
+      "name": "cat__InternetService_No",
+      "label": {
+        "es": "Servicio de Internet: No",
+        "en": "Internet service: No"
+      },
+      "meanAbsShap": 0.0177953839302063
+    },
+    {
+      "name": "cat__PhoneService_No",
+      "label": {
+        "es": "Servicio telef\u00f3nico: No",
+        "en": "Phone service: No"
+      },
+      "meanAbsShap": 0.016517307609319687
+    },
+    {
+      "name": "cat__SeniorCitizen_1",
+      "label": {
+        "es": "Cliente s\u00e9nior: S\u00ed",
+        "en": "Senior citizen: Yes"
+      },
+      "meanAbsShap": 0.014986657537519932
+    },
+    {
+      "name": "cat__TechSupport_Yes",
+      "label": {
+        "es": "Soporte t\u00e9cnico: S\u00ed",
+        "en": "Tech support: Yes"
+      },
+      "meanAbsShap": 0.013020245358347893
+    },
+    {
+      "name": "cat__PhoneService_Yes",
+      "label": {
+        "es": "Servicio telef\u00f3nico: S\u00ed",
+        "en": "Phone service: Yes"
+      },
+      "meanAbsShap": 0.012030293233692646
+    },
+    {
+      "name": "cat__OnlineSecurity_No internet service",
+      "label": {
+        "es": "Seguridad online: Sin servicio de Internet",
+        "en": "Online security: No internet service"
+      },
+      "meanAbsShap": 0.00749019393697381
+    },
+    {
+      "name": "cat__StreamingTV_No",
+      "label": {
+        "es": "Streaming TV: No",
+        "en": "TV streaming: No"
+      },
+      "meanAbsShap": 0.007354237139225006
+    },
+    {
+      "name": "cat__OnlineBackup_No internet service",
+      "label": {
+        "es": "Copia de seguridad online: Sin servicio de Internet",
+        "en": "Online backup: No internet service"
+      },
+      "meanAbsShap": 0.007141490466892719
+    },
+    {
+      "name": "cat__InternetService_DSL",
+      "label": {
+        "es": "Servicio de Internet: DSL",
+        "en": "Internet service: DSL"
+      },
+      "meanAbsShap": 0.006526905577629805
+    },
+    {
+      "name": "cat__PaymentMethod_Mailed check",
+      "label": {
+        "es": "M\u00e9todo de pago: Cheque por correo",
+        "en": "Payment method: Mailed check"
+      },
+      "meanAbsShap": 0.006120067555457354
+    },
+    {
+      "name": "cat__MultipleLines_Yes",
+      "label": {
+        "es": "L\u00edneas m\u00faltiples: S\u00ed",
+        "en": "Multiple lines: Yes"
+      },
+      "meanAbsShap": 0.004802309907972813
+    },
+    {
+      "name": "cat__gender_Female",
+      "label": {
+        "es": "G\u00e9nero: Mujer",
+        "en": "Gender: Female"
+      },
+      "meanAbsShap": 0.003913090098649263
+    },
+    {
+      "name": "cat__PaymentMethod_Bank transfer (automatic)",
+      "label": {
+        "es": "M\u00e9todo de pago: Transferencia bancaria (autom\u00e1tica)",
+        "en": "Payment method: Bank transfer (automatic)"
+      },
+      "meanAbsShap": 0.003489244030788541
+    },
+    {
+      "name": "cat__PaymentMethod_Credit card (automatic)",
+      "label": {
+        "es": "M\u00e9todo de pago: Tarjeta de cr\u00e9dito (autom\u00e1tica)",
+        "en": "Payment method: Credit card (automatic)"
+      },
+      "meanAbsShap": 0.002205894561484456
+    },
+    {
+      "name": "cat__MultipleLines_No phone service",
+      "label": {
+        "es": "L\u00edneas m\u00faltiples: Sin servicio telef\u00f3nico",
+        "en": "Multiple lines: No phone service"
+      },
+      "meanAbsShap": 0.002127096988260746
+    },
+    {
+      "name": "cat__Partner_No",
+      "label": {
+        "es": "Pareja: No",
+        "en": "Partner: No"
+      },
+      "meanAbsShap": 0.0016309303464367986
+    },
+    {
+      "name": "cat__gender_Male",
+      "label": {
+        "es": "G\u00e9nero: Hombre",
+        "en": "Gender: Male"
+      },
+      "meanAbsShap": 0.0016271105268970132
+    },
+    {
+      "name": "cat__Dependents_Yes",
+      "label": {
+        "es": "Personas dependientes: S\u00ed",
+        "en": "Dependents: Yes"
+      },
+      "meanAbsShap": 0.0012489096261560917
+    },
+    {
+      "name": "cat__StreamingMovies_No",
+      "label": {
+        "es": "Pel\u00edculas en streaming: No",
+        "en": "Movie streaming: No"
+      },
+      "meanAbsShap": 0.001173964119516313
+    },
+    {
+      "name": "cat__OnlineSecurity_Yes",
+      "label": {
+        "es": "Seguridad online: S\u00ed",
+        "en": "Online security: Yes"
+      },
+      "meanAbsShap": 0.0005000523524358869
+    },
+    {
+      "name": "cat__StreamingMovies_No internet service",
+      "label": {
+        "es": "Pel\u00edculas en streaming: Sin servicio de Internet",
+        "en": "Movie streaming: No internet service"
+      },
+      "meanAbsShap": 0.0
+    },
+    {
+      "name": "cat__TechSupport_No internet service",
+      "label": {
+        "es": "Soporte t\u00e9cnico: Sin servicio de Internet",
+        "en": "Tech support: No internet service"
+      },
+      "meanAbsShap": 0.0
+    },
+    {
+      "name": "cat__Partner_Yes",
+      "label": {
+        "es": "Pareja: S\u00ed",
+        "en": "Partner: Yes"
+      },
+      "meanAbsShap": 0.0
+    },
+    {
+      "name": "cat__DeviceProtection_Yes",
+      "label": {
+        "es": "Protecci\u00f3n del dispositivo: S\u00ed",
+        "en": "Device protection: Yes"
+      },
+      "meanAbsShap": 0.0
+    },
+    {
+      "name": "cat__DeviceProtection_No internet service",
+      "label": {
+        "es": "Protecci\u00f3n del dispositivo: Sin servicio de Internet",
+        "en": "Device protection: No internet service"
+      },
+      "meanAbsShap": 0.0
+    },
+    {
+      "name": "cat__DeviceProtection_No",
+      "label": {
+        "es": "Protecci\u00f3n del dispositivo: No",
+        "en": "Device protection: No"
+      },
+      "meanAbsShap": 0.0
+    },
+    {
+      "name": "cat__OnlineBackup_Yes",
+      "label": {
+        "es": "Copia de seguridad online: S\u00ed",
+        "en": "Online backup: Yes"
+      },
+      "meanAbsShap": 0.0
+    },
+    {
+      "name": "cat__StreamingTV_No internet service",
+      "label": {
+        "es": "Streaming TV: Sin servicio de Internet",
+        "en": "TV streaming: No internet service"
+      },
+      "meanAbsShap": 0.0
+    }
+  ]
+}
